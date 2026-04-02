@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✨ StarPad ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <div class="journal-page">
+
+    <!-- Floating emoji decorations -->
+    <div class="float-emoji" style="top:8%;  left:1%;  --dur:5s;  --delay:0s;   z-index:1; pointer-events:none">🌸</div>
+    <div class="float-emoji" style="top:25%; right:1%; --dur:6s;  --delay:0.7s; z-index:1; pointer-events:none">⭐</div>
+    <div class="float-emoji" style="top:55%; left:1%;  --dur:4.5s;--delay:1.2s; z-index:1; pointer-events:none">🎀</div>
+    <div class="float-emoji" style="top:75%; right:1%; --dur:7s;  --delay:2s;   z-index:1; pointer-events:none">💎</div>
+    <div class="float-emoji" style="top:42%; left:1%;  --dur:5.5s;--delay:0.4s; z-index:1; pointer-events:none">✨</div>
+    <div class="float-emoji" style="top:88%; right:1%; --dur:6s;  --delay:1.5s; z-index:1; pointer-events:none">🌸</div>
+
+    <!-- Mode badge -->
+    <div class="mode-badge" id="mode-badge">🖊️ draw</div>
+
+    <!-- Top bar -->
+    <div class="journal-topbar">
+      <a href="index.html" class="btn-back">← back</a>
+      <input type="text" id="note-title" placeholder="note title..." maxlength="40" class="journal-title-input"/>
+      <div class="journal-topbar-right">
+        <div class="color-picker-inline">
+          <button class="color-btn active" data-color="pink"     style="background:#ffb7c5"></button>
+          <button class="color-btn"        data-color="mint"     style="background:#b5ead7"></button>
+          <button class="color-btn"        data-color="lavender" style="background:#c9b1ff"></button>
+          <button class="color-btn"        data-color="yellow"   style="background:#ffd6a5"></button>
+          <button class="color-btn"        data-color="blue"     style="background:#a0c4ff"></button>
+        </div>
+        <button class="btn-add" id="save-btn" onclick="saveNote()">💾 save</button>
+        <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🕷️ spidey</button>
+        <a href="index.html" class="btn-discard">✕</a>
+      </div>
+    </div>
+
+    <!-- Draw toolbar -->
+    <div class="journal-toolbar" id="draw-toolbar">
+      <!-- mode toggle -->
+      <div class="tool-group">
+        <button class="tool-btn" id="btn-write" onclick="setMode('write')" title="Write mode">✍️</button>
+        <button class="tool-btn active" id="btn-draw" onclick="setMode('draw')" title="Draw mode">🖊️</button>
+      </div>
+      <div class="tool-sep"></div>
+      <!-- brush colors -->
+      <div class="tool-group draw-colors" id="draw-tools">
+        <button class="draw-color active" data-c="#3d1a2e"  style="background:#3d1a2e"></button>
+        <button class="draw-color"        data-c="#ff85a1"  style="background:#ff85a1"></button>
+        <button class="draw-color"        data-c="#c9b1ff"  style="background:#c9b1ff"></button>
+        <button class="draw-color"        data-c="#b5ead7"  style="background:#b5ead7"></button>
+        <button class="draw-color"        data-c="#ffd6a5"  style="background:#ffd6a5"></button>
+        <button class="draw-color"        data-c="#a0c4ff"  style="background:#a0c4ff"></button>
+        <button class="draw-color"        data-c="#ff4d79"  style="background:#ff4d79"></button>
+        <button class="draw-color"        data-c="#000000"  style="background:#000"></button>
+        <button class="draw-color"        data-c="#ffffff"  style="background:#fff;border-color:#bbb"></button>
+      </div>
+      <!-- brush type tools -->
+      <div class="tool-group" id="brush-type-tools">
+        <button class="brush-btn active" data-brush="pen"      title="Pen">🖊️</button>
+        <button class="brush-btn"        data-brush="chalk"    title="Chalk">🧱</button>
+        <button class="brush-btn"        data-brush="pencil"   title="Pencil">✏️</button>
+        <button class="brush-btn"        data-brush="neon"     title="Neon">✨</button>
+        <button class="brush-btn"        data-brush="arrow"    title="Arrow">➡️</button>
+        <button class="brush-btn"        data-brush="square"   title="Square">□</button>
+        <button class="brush-btn"        data-brush="circle"   title="Circle">○</button>
+        <button class="brush-btn"        data-brush="triangle" title="Triangle">△</button>
+      </div>
+      <div class="tool-sep" id="sep-brush-type"></div>
+      <!-- brush size -->
+      <div class="tool-group" id="brush-tools">
+        <span class="draw-label">✏️</span>
+        <input type="range" id="brush-size" min="1" max="32" value="5"/>
+        <div class="brush-preview" id="brush-preview"></div>
+      </div>
+      <div class="tool-sep" id="sep-brush"></div>
+      <!-- draw tools -->
+      <div class="tool-group" id="erase-tools">
+        <button class="tool-btn" id="eraser-btn" onclick="toggleEraser()" title="Eraser">⬜</button>
+        <button class="tool-btn" onclick="clearCanvas()" title="Clear drawing">🗑️</button>
+      </div>
+      <!-- highlight tools (write mode only) -->
+      <div class="tool-group" id="highlight-tools" style="display:none">
+        <span class="draw-label">🖍️</span>
+        <button class="hl-btn" data-hl="#fff176" style="background:#fff176" title="Yellow"></button>
+        <button class="hl-btn" data-hl="#ffb7c5" style="background:#ffb7c5" title="Pink"></button>
+        <button class="hl-btn" data-hl="#b5ead7" style="background:#b5ead7" title="Mint"></button>
+        <button class="hl-btn" data-hl="#c9b1ff" style="background:#c9b1ff" title="Lavender"></button>
+        <button class="hl-btn" data-hl="#a0c4ff" style="background:#a0c4ff" title="Blue"></button>
+        <button class="hl-btn" data-hl="#ffd6a5" style="background:#ffd6a5" title="Peach"></button>
+        <button class="hl-btn hl-clear" data-hl="" title="Remove highlight">✕</button>
+        <button class="hl-btn hl-normal" title="Normal text (no highlight)" onclick="exitHighlight()">abc</button>
+      </div>
+      <!-- text color tools (write mode only) -->
+      <div class="tool-sep" id="sep-textcolor" style="display:none"></div>
+      <div class="tool-group" id="textcolor-tools" style="display:none">
+        <span class="draw-label">🖊️</span>
+        <button class="tc-btn active" data-tc="#3d1a2e" style="background:#3d1a2e" title="Dark"></button>
+        <button class="tc-btn" data-tc="#ff85a1" style="background:#ff85a1" title="Pink"></button>
+        <button class="tc-btn" data-tc="#c9b1ff" style="background:#c9b1ff" title="Purple"></button>
+        <button class="tc-btn" data-tc="#5ecfa0" style="background:#5ecfa0" title="Mint"></button>
+        <button class="tc-btn" data-tc="#ff4d79" style="background:#ff4d79" title="Red"></button>
+        <button class="tc-btn" data-tc="#5599ff" style="background:#5599ff" title="Blue"></button>
+        <button class="tc-btn" data-tc="#ffaa44" style="background:#ffaa44" title="Orange"></button>
+        <button class="tc-btn" data-tc="#000000" style="background:#000" title="Black"></button>
+        <button class="tc-btn" data-tc="#ffffff" style="background:#fff;border-color:#bbb" title="White"></button>
+      </div>
+    </div>
+
+    <!-- Journal canvas area -->
+    <div class="journal-body">
+      <canvas id="draw-canvas"></canvas>
+      <div id="note-body" contenteditable="false" spellcheck="true" data-placeholder="write ur thoughts here~ 🌸&#10;(switch to ✍️ write mode to type)"></div>
+    </div>
+
+  </div>
+
+  <script src="js/bg.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/note.js"></script>
+</body>
+</html>

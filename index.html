@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>✨ StarPad ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- Floating emoji decorations -->
+  <div class="float-emoji" style="top:6%;  left:2%;  --dur:5s;  --delay:0s"   >🌸</div>
+  <div class="float-emoji" style="top:12%; right:3%; --dur:6s;  --delay:0.5s" >⭐</div>
+  <div class="float-emoji" style="top:30%; left:1%;  --dur:4.5s;--delay:1s"   >🎀</div>
+  <div class="float-emoji" style="top:50%; right:2%; --dur:7s;  --delay:1.5s" >💎</div>
+  <div class="float-emoji" style="top:70%; left:3%;  --dur:5.5s;--delay:0.8s" >🌸</div>
+  <div class="float-emoji" style="top:80%; right:4%; --dur:6.5s;--delay:2s"   >🎵</div>
+  <div class="float-emoji" style="top:20%; left:92%; --dur:5s;  --delay:1.2s" >🍬</div>
+  <div class="float-emoji" style="top:60%; left:90%; --dur:4s;  --delay:0.3s" >🌙</div>
+  <div class="float-emoji" style="top:40%; left:5%;  --dur:6s;  --delay:2.5s" >✨</div>
+  <div class="float-emoji" style="top:90%; left:50%; --dur:5s;  --delay:1.8s" >🎀</div>
+
+  <!-- bg characters injected by JS -->
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="kitty-pixel">
+        <div class="kitty-face">
+          <div class="kitty-ear left-ear"></div>
+          <div class="kitty-ear right-ear"></div>
+          <div class="kitty-head">
+            <div class="kitty-eye left-eye"></div>
+            <div class="kitty-eye right-eye"></div>
+            <div class="kitty-nose"></div>
+            <div class="kitty-bow"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Spider pixel art (spiderman theme) -->
+      <div class="spider-pixel" style="display:none;justify-content:center;margin-bottom:1rem">
+        <div class="sp-body">
+          <div class="sp-eye sp-eye-l"></div>
+          <div class="sp-eye sp-eye-r"></div>
+          <div class="sp-web sp-web-h"></div>
+          <div class="sp-web sp-web-v"></div>
+        </div>
+      </div>
+      <h1 class="title">StarPad</h1>
+      <p class="subtitle">✨ ur cute pixel diary ✨</p>
+      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🕷️ spidey</button>
+    </header>
+
+    <!-- New Note Button -->
+    <div class="home-actions">
+      <a href="note.html" class="btn-new-note">🌸 + new note</a>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="🔍 search notes..." oninput="renderNotes()"/>
+    </div>
+
+    <!-- Recent label -->
+    <div class="section-label">📋 saved notes</div>
+
+    <!-- Notes Grid -->
+    <div class="notes-grid" id="notes-grid"></div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-kitty">🎀</div>
+      <p>no notes yet~</p>
+      <p class="empty-sub">click new note to start!</p>
+    </div>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal pixel-box">
+      <h2 class="modal-title">✏️ edit note</h2>
+      <input type="text" id="edit-title" placeholder="title..." maxlength="40"/>
+      <textarea id="edit-body" rows="5" placeholder="note content..."></textarea>
+      <div class="modal-btns">
+        <button class="btn-save" onclick="saveEdit()">💾 save</button>
+        <button class="btn-cancel" onclick="document.getElementById('modal').classList.remove('show')">cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/bg.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
